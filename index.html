@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b19">
+<meta name="description" content="Celebra la llegada del 2027, cuenta cada segundo y guarda un deseo para el año que comienza.">
+<title>Hola, 2027 — Feliz Año Nuevo</title>
+<style>
+:root{color-scheme:dark;--ink:#f8f4ea;--muted:#a9a6ba;--gold:#efc77e;--bg:#090b19;--edge:rgba(240,222,190,.14)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,a,input,textarea{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}
+button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #f8d597;outline-offset:4px}::selection{background:#eac980;color:#121020}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.veil{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 32%,rgba(108,68,135,.16),transparent 60%),radial-gradient(ellipse at 0% 60%,#16162d55,transparent 55%);mix-blend-mode:screen}
+main,header,footer{position:relative;z-index:1}.wrap{width:min(1112px,calc(100% - 64px));margin:auto}
+header{border-bottom:1px solid var(--edge);background:#090b1954;backdrop-filter:blur(12px)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:650;letter-spacing:-.03em}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid #efc77e66;border-radius:50%;color:var(--gold);font-size:22px;background:#efc77e0b}
+.brand strong{color:var(--gold)}.nav-links{display:flex;gap:30px;font-size:13px;color:#cac6d4}.nav-links a:hover{color:var(--gold)}
+.small-button{border:1px solid #efc77e44;background:#efc77e0c;color:var(--gold);padding:11px 17px;border-radius:100px;font-size:13px;font-weight:600;white-space:nowrap}.small-button:hover{background:#efc77e1e}
+.hero{isolation:isolate;position:relative;min-height:680px;display:flex;align-items:center;justify-content:center;text-align:center;padding:76px 0 64px;overflow:hidden;border-bottom:1px solid var(--edge)}
+.hero-content{position:relative;width:min(740px,100%);z-index:2}
+.kicker{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:#d6b47d;font-weight:650;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px;border:1px solid #efc77e29;border-radius:100px;background:#0e0d1f9c}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ebc17f;box-shadow:0 0 13px #eec783}
+.hero h1{font-size:clamp(41px,6.5vw,76px);font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.05;margin:25px 0 0;letter-spacing:-.065em;color:#fffaf0}
+.year{display:block;margin:0 auto 5px;line-height:.94;font-size:clamp(118px,21vw,251px);font-family:Georgia,"Times New Roman",serif;letter-spacing:-.105em;font-weight:400;padding-right:.09em;letter-spacing:-.09em;color:var(--gold);background:linear-gradient(155deg,#fff7d7 10%,#f0cd8c 38%,#bc814a 65%,#f9dba4 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 28px #e6ac6c28)}
+.hero-copy{font-size:16px;line-height:1.7;margin:21px auto 33px;color:#c3bfce;max-width:475px}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;width:min(548px,100%);margin:0 auto}.count{padding:17px 10px 15px;background:linear-gradient(145deg,#29253f9c,#141426b3);border:1px solid #e9d5bb26;border-radius:15px;box-shadow:0 10px 30px #03040e55;backdrop-filter:blur(9px)}
+.num{display:block;color:#fff5e4;font-size:clamp(30px,5vw,48px);font-weight:470;letter-spacing:-.055em;line-height:1; font-variant-numeric:tabular-nums}.unit{display:block;margin-top:10px;color:#aea8bc;font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:600}
+.timezone{margin:14px 0 30px;font-size:12px;color:#a9a4b5}.timezone span{color:#ebc17f;margin-right:5px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:9px;padding:14px 21px;font-size:14px;font-weight:650;transition:transform .18s,background .18s;color:#21172b;min-height:48px}
+.primary{background:linear-gradient(125deg,#f4dba5,#d8a963);border:1px solid #f9ddb28a;box-shadow:0 7px 30px #eab36b20}.primary:hover{background:#ffe1a4;transform:translateY(-2px)}.secondary{color:#f1dcbb;background:#171528a6;border:1px solid #e9c58d32}.secondary:hover{background:#28223b;transform:translateY(-2px)}
+.star{font-size:20px;line-height:1}.firework-static{position:absolute;width:300px;aspect-ratio:1;z-index:-1;pointer-events:none;opacity:.8;filter:drop-shadow(0 0 6px #e4a84b50)}
+#decor{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero:before{content:"";position:absolute;width:520px;height:520px;left:50%;top:42%;transform:translate(-50%,-50%);background:radial-gradient(circle,#ae65c91a,transparent 69%);z-index:-1}
+.wish-section{padding:80px 0 72px}.wish-card{border:1px solid var(--edge);border-radius:24px;overflow:hidden;background:linear-gradient(125deg,#17162b,#101222 75%);display:grid;grid-template-columns:.93fr 1.07fr;box-shadow:0 24px 70px #0003}
+.wish-intro{display:flex;flex-direction:column;justify-content:center;padding:44px 47px;border-right:1px solid var(--edge);position:relative;overflow:hidden}.wish-intro:before{content:"✦";position:absolute;right:-30px;bottom:-94px;font-family:Georgia,serif;font-size:290px;line-height:1;color:#f3bb7910;pointer-events:none}.wish-symbol{color:var(--gold);font-size:28px;margin-bottom:17px}.wish-intro h2{font-family:Georgia,serif;font-size:clamp(36px,4.5vw,52px);font-weight:400;letter-spacing:-.055em;line-height:1.08;margin:0 0 16px;max-width:340px}.wish-intro p{font-size:15px;line-height:1.7;color:#b5b1c3;margin:0;max-width:340px}
+.wish-form{padding:36px 38px}.label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#efe8d8;font-weight:600;margin-bottom:11px}.char-count{font-size:11px;font-weight:400;color:#9d97ac}textarea{display:block;resize:vertical;min-height:126px;width:100%;max-height:280px;background:#090b19aa;border:1px solid #e4d0b62b;color:var(--ink);border-radius:12px;padding:16px;font:inherit;font-size:15px;line-height:1.6}textarea::placeholder{color:#827c93}.form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}.form-actions .primary,.form-actions .secondary{font-size:13px;padding:12px 17px;min-height:43px}.form-help{font-size:12px;color:#a7a2b4;margin:15px 0 0;line-height:1.5}.status{color:var(--gold);font-size:13px;min-height:20px;margin-top:9px}.footer{padding:28px 0;border-top:1px solid var(--edge);color:#a6a0b1;font-size:13px}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:16px}.footer-mark{color:var(--gold);margin-right:7px}.footer a:hover{color:#efc77e}
+.celebrating .kicker{color:#fff1c4;background:#453023b5}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,15px);z-index:5;max-width:calc(100% - 32px);opacity:0;pointer-events:none;background:#222033;border:1px solid #efc77e55;color:#f8eddf;box-shadow:0 8px 40px #0006;padding:12px 19px;border-radius:10px;font-size:13px;transition:opacity .2s,transform .2s}.toast.visible{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}.nav{min-height:64px}.nav-links{display:none}.hero{min-height:0;padding:67px 0 50px}.hero-copy{margin:18px auto 27px;font-size:15px;max-width:345px}.year{font-size:clamp(110px,25vw,180px)}.countdown{gap:8px}.count{padding:15px 5px 12px;border-radius:11px}.unit{font-size:9px;letter-spacing:.09em}.timezone{margin:12px 0 25px}.wish-section{padding:44px 0}.wish-card{grid-template-columns:1fr;border-radius:18px}.wish-intro{border-right:0;border-bottom:1px solid var(--edge);padding:28px 24px}.wish-symbol{margin-bottom:7px}.wish-form{padding:24px}.wish-intro h2{font-size:38px}.footer-row{flex-direction:column;align-items:flex-start;gap:8px}}
+@media(max-width:370px){.wrap{width:calc(100% - 28px)}.small-button{font-size:12px;padding:9px 12px}.brand{font-size:14px}.year{font-size:104px}.count{padding:13px 3px}.num{font-size:29px}.primary,.secondary{padding:13px 15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div>
+<header><div class="wrap nav"><a class="brand" href="#inicio" aria-label="Hola, 2027, inicio"><span class="brand-mark" aria-hidden="true">✦</span><span>Hola, <strong>2027</strong></span></a><nav class="nav-links" aria-label="Navegación"><a href="#inicio">Cuenta regresiva</a><a href="#deseos">Tu deseo</a></nav><button class="small-button" id="topCelebrate" type="button">✦ Celebrar</button></div></header>
+<main>
+<section class="hero" id="inicio">
+<canvas id="decor" aria-hidden="true"></canvas>
+<div class="wrap hero-content">
+<div class="kicker" id="kicker"><span class="dot"></span><span id="kickerText">La última noche de 2026</span></div>
+<h1 id="headline">Que venga lo bueno.</h1>
+<div class="year" aria-label="2027">2027</div>
+<p class="hero-copy" id="heroCopy">Brindemos por lo que fue, lo que aprendimos y todos los nuevos comienzos que nos esperan.</p>
+<div class="countdown" id="countdown" role="timer" aria-label="Cuenta regresiva para 2027">
+<div class="count"><span class="num" id="days">--</span><span class="unit">Días</span></div>
+<div class="count"><span class="num" id="hours">--</span><span class="unit">Horas</span></div>
+<div class="count"><span class="num" id="minutes">--</span><span class="unit">Minutos</span></div>
+<div class="count"><span class="num" id="seconds">--</span><span class="unit">Segundos</span></div>
+</div>
+<p class="timezone" id="timezone"><span>●</span> Medianoche del 1 de enero · Ecuador continental (UTC−5)</p>
+<div class="actions"><button type="button" class="primary" id="celebrate"><span class="star" aria-hidden="true">✦</span> Lanzar fuegos artificiales</button><a href="#deseos" class="secondary">Escribir un deseo <span aria-hidden="true">↓</span></a></div>
+</div>
+</section>
+<section class="wish-section" id="deseos"><div class="wrap">
+<div class="wish-card">
+<div class="wish-intro"><span class="wish-symbol" aria-hidden="true">✦</span><h2>Un deseo para el nuevo año.</h2><p>Piensa en algo que quieras vivir, alcanzar o cambiar. Escríbelo para recordarte lo lejos que puedes llegar.</p></div>
+<form class="wish-form" id="wishForm"><label class="label" for="wish">Mi deseo para 2027 <span class="char-count" id="charCount">0 / 240</span></label>
+<textarea id="wish" maxlength="240" required placeholder="Este año quiero atreverme a…"></textarea>
+<div class="form-actions"><button class="primary" type="submit">Guardar deseo <span aria-hidden="true">✦</span></button><button class="secondary" type="button" id="shareWish">Compartir</button></div>
+<p class="form-help">Tu deseo se guarda únicamente en este navegador. Tú decides si lo compartes.</p>
+<div class="status" id="wishStatus" role="status"></div></form>
+</div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap footer-row"><span><span class="footer-mark">✦</span> Por un 2027 lleno de momentos inolvidables.</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const target=Date.parse('2027-01-01T00:00:00-05:00');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let midnightHandled=false;
+function tick(now=Date.now()){
+ const remaining=Math.max(0,Math.ceil((target-now)/1000));
+ const values=[Math.floor(remaining/86400),Math.floor(remaining%86400/3600),Math.floor(remaining%3600/60),remaining%60];
+ ['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String(values[i]).padStart(2,'0'));
+ if(now>=target&&!midnightHandled){
+ midnightHandled=true;
+ document.body.classList.add('celebrating');
+ $('kickerText').textContent='El futuro empieza hoy';
+ $('headline').textContent='¡Feliz Año Nuevo!';
+ $('heroCopy').textContent='Que el 2027 traiga salud, amor, alegría y oportunidades para hacer realidad tus sueños.';
+ $('timezone').textContent='¡Bienvenido, 2027!';
+ if(!reduce.matches) celebrate(false);
+ }
+}
+const deco=$('decor'), dc=deco.getContext('2d');
+const sky=$('sky'), sc=sky.getContext('2d');
+let width=innerWidth,height=innerHeight,dpr=1,particles=[],rockets=[],frame=0,celebrationUntil=0,nextLaunch=0;
+let toastTimer;
+function rng(seed){return ()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function fit(canvas,ctx,w,h){const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(w*d));canvas.height=Math.max(1,Math.round(h*d));ctx.setTransform(d,0,0,d,0,0)}
+function staticBurst(ctx,x,y,r,color,seed){
+ const random=rng(seed);ctx.save();ctx.globalCompositeOperation='lighter';
+ const rays=76;
+ for(let i=0;i<rays;i++){
+  const a=i/rays*Math.PI*2+(random()-.5)*.08;
+  const length=r*(.54+random()*.46), start=length*(.20+random()*.29);
+  const x1=x+Math.cos(a)*start,y1=y+Math.sin(a)*start;
+  const x2=x+Math.cos(a)*length,y2=y+Math.sin(a)*length;
+  const g=ctx.createLinearGradient(x1,y1,x2,y2);
+  g.addColorStop(0,'transparent');g.addColorStop(.55,color+'55');g.addColorStop(1,color+'12');
+  ctx.strokeStyle=g;ctx.lineWidth=.8+random();ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  for(let j=0;j<3;j++){const t=.48+random()*.52;ctx.globalAlpha=.22+random()*.7;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x+Math.cos(a)*length*t,y+Math.sin(a)*length*t,random()*1.1+.45,0,Math.PI*2);ctx.fill()}
+ }
+ ctx.globalAlpha=1;ctx.restore();
+}
+function drawDecor(){
+ const w=deco.clientWidth,h=deco.clientHeight;fit(deco,dc,w,h);const rand=rng(2027);
+ for(let i=0;i<165;i++){const x=rand()*w,y=rand()*h;const a=.13+rand()*.43;dc.fillStyle='rgba(255,231,198,'+a+')';dc.beginPath();dc.arc(x,y,rand()*.85+.24,0,Math.PI*2);dc.fill()}
+ const scale=Math.min(1,w/1000);
+ staticBurst(dc,w*.12,h*.25,165*scale,'#e0ab6b',111);
+ staticBurst(dc,w*.88,h*.22,198*scale,'#c988e1',222);
+ staticBurst(dc,w*.17,h*.72,100*scale,'#927bd9',333);
+ staticBurst(dc,w*.91,h*.70,120*scale,'#edb27f',444);
+}
+function resize(){width=innerWidth;height=innerHeight;dpr=Math.min(devicePixelRatio||1,2);fit(sky,sc,width,height);sc.clearRect(0,0,width,height);drawDecor()}
+function showToast(message){$('toast').textContent=message;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2800)}
+const colors=['#ffd28a','#f6ebce','#dc90df','#adacff','#f3a29f','#85dbd3'];
+function burst(x,y){const color=colors[Math.floor(Math.random()*colors.length)],count=90;for(let i=0;i<count;i++){const angle=Math.PI*2*i/count+Math.random()*.09;const speed=1.4+Math.random()*4.1;particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,color,life:1,decay:.009+Math.random()*.01,r:.8+Math.random()*1.45})}}
+function launch(){rockets.push({x:width*(.08+Math.random()*.84),y:height+10,end:height*(.08+Math.random()*.46),v:12+Math.random()*5})}
+function animate(t){
+ sc.clearRect(0,0,width,height);sc.globalCompositeOperation='lighter';
+ if(t<celebrationUntil&&t>nextLaunch){launch();nextLaunch=t+220+Math.random()*330}
+ rockets=rockets.filter(r=>{r.y-=r.v;sc.strokeStyle='#ffdeb0';sc.lineWidth=2;sc.beginPath();sc.moveTo(r.x,r.y+12);sc.lineTo(r.x,r.y);sc.stroke();if(r.y<=r.end){burst(r.x,r.y);return false}return true});
+ particles=particles.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.045;p.life-=p.decay;if(p.life<=0)return false;sc.globalAlpha=p.life;sc.fillStyle=p.color;sc.beginPath();sc.arc(p.x,p.y,p.r,0,Math.PI*2);sc.fill();return true});sc.globalAlpha=1;sc.globalCompositeOperation='source-over';
+ if(t<celebrationUntil||particles.length||rockets.length){frame=requestAnimationFrame(animate)}else{frame=0;sc.clearRect(0,0,width,height)}
+}
+function celebrate(manual=true){
+ if(reduce.matches){showToast('¡Feliz 2027! ✨');return}
+ celebrationUntil=performance.now()+6000;nextLaunch=0;
+ burst(width*.21,height*.22);burst(width*.79,height*.25);
+ if(!frame)frame=requestAnimationFrame(animate);
+ if(manual)showToast('¡Que sea un año increíble!');
+}
+$('celebrate').addEventListener('click',()=>celebrate());
+$('topCelebrate').addEventListener('click',()=>celebrate());
+reduce.addEventListener('change',()=>{if(reduce.matches){cancelAnimationFrame(frame);frame=0;particles=[];rockets=[];celebrationUntil=0;sc.clearRect(0,0,width,height)}});
+const storageKey='hola2027-wish';
+const wish=$('wish');
+function updateCount(){$('charCount').textContent=wish.value.length+' / 240'}
+try{wish.value=(localStorage.getItem(storageKey)||'').slice(0,240);if(wish.value)$('wishStatus').textContent='Tu deseo guardado está aquí.'}catch{}
+updateCount();
+wish.addEventListener('input',()=>{updateCount();$('wishStatus').textContent=''})
+$('wishForm').addEventListener('submit',e=>{e.preventDefault();const value=wish.value.trim();if(!value){wish.focus();$('wishStatus').textContent='Escribe un deseo primero.';return}
+ try{localStorage.setItem(storageKey,value);$('wishStatus').textContent='¡Deseo guardado! ✦'}catch{$('wishStatus').textContent='No se pudo guardar en el navegador. Puedes copiarlo y conservarlo.'}
+});
+$('shareWish').addEventListener('click',async()=>{
+ const value=wish.value.trim();if(!value){wish.focus();$('wishStatus').textContent='Escribe un deseo primero.';return}
+ const message='✨ Mi deseo para 2027: '+value+'\n¡Feliz Año Nuevo!';
+ if(navigator.share){try{await navigator.share({title:'Mi deseo para 2027',text:message});return}catch(error){if(error.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(message);$('wishStatus').textContent='¡Deseo copiado al portapapeles!'}catch{$('wishStatus').textContent='No se pudo compartir automáticamente. Selecciona y copia tu deseo.';wish.focus();wish.select()}
+});
+addEventListener('resize',resize);resize();tick();setInterval(tick,250);
+</script>
+</body>
+</html>
