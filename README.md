@@ -1,29 +1,18 @@
-# Hola, 2027 ✦
+# Hola, 2027
 
-Una página de celebración de Año Nuevo para despedir 2026 y recibir 2027.
+Página de Año Nuevo con dedicatoria, cuenta regresiva y mensajes privados.
 
-- Cuenta regresiva hasta el 1 de enero de 2027 a las 00:00 en Ecuador continental (UTC−5).
-- Fuegos artificiales interactivos con Canvas y celebración automática al llegar a medianoche.
-- Un espacio para escribir, guardar localmente y compartir un deseo.
-- Diseño adaptable y respeto por la preferencia de movimiento reducido.
+## Alojamiento
+La versión completa requiere Python/Flask y almacenamiento persistente para SQLite. GitHub Pages solo sirve HTML y no procesa mensajes. Desplegar el Dockerfile en un alojamiento HTTPS con volumen persistente montado en /data, puerto 8080 y las siguientes variables secretas:
+- SESSION_SECRET: valor aleatorio largo.
+- ADMIN_PASSWORD_HASH: hash generado con Werkzeug.
+- DATABASE_PATH: /data/messages.sqlite3.
 
-## Uso
+Instalar requirements.txt y generar los secretos localmente:
+```sh
+python -c "import secrets; print(secrets.token_hex(32))"
+python -c "from getpass import getpass; from werkzeug.security import generate_password_hash; print(generate_password_hash(getpass()))"
+```
+No subir contraseñas ni bases de datos al repositorio. Configurar los secretos en el proveedor de alojamiento. Acceder a /admin para revisar mensajes. Las cookies de sesión requieren HTTPS. Hacer copias de seguridad del volumen. No usar un disco efímero.
 
-Abre `index.html` en el navegador. No requiere instalación, dependencias ni servidor.
-
-Los deseos se almacenan exclusivamente en el navegador mediante `localStorage`. Las animaciones se generan directamente con JavaScript y no reproducen audio.
-
-## Publicación con GitHub Pages
-
-El workflow [Publicar Hola, 2027](.github/workflows/pages.yml) despliega exclusivamente `index.html` desde `main`.
-
-1. Abre [Settings → Pages](https://github.com/BAZTP/New-Year/settings/pages).
-2. En **Build and deployment → Source**, selecciona **GitHub Actions**.
-3. Abre [Actions](https://github.com/BAZTP/New-Year/actions), selecciona **Publicar Hola, 2027** y pulsa **Run workflow** en `main`.
-4. Una vez que el despliegue termine correctamente, consulta el enlace de Pages en el entorno `github-pages`. La dirección prevista es `https://baztp.github.io/New-Year/` (salvo un dominio personalizado).
-
-Después de la primera publicación, los cambios de `index.html` en `main` activarán el workflow automáticamente.
-
-**Nota sobre privacidad:** GitHub Pages puede alojar sitios desde repositorios privados si el plan de GitHub lo permite. La página publicada normalmente es pública aunque el repositorio continúe privado. En caso de no tener un plan compatible, puedes alojar solo `index.html` en otro servicio estático sin hacer público el código del repositorio.
-
-[Documentación oficial de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+La página y el backend deben servirse desde el mismo origen. El sitio estático de GitHub Pages no admite el formulario funcional. El despliegue completo y las pruebas de extremo a extremo están pendientes.
