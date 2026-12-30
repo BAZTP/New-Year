@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090b19">
-<meta name="description" content="Celebra la llegada del 2027, cuenta cada segundo y guarda un deseo para el año que comienza.">
+<meta name="description" content="Un pequeño detalle para despedir el año y recibir 2027.">
 <title>Hola, 2027 — Feliz Año Nuevo</title>
 <style>
 :root{color-scheme:dark;--ink:#f8f4ea;--muted:#a9a6ba;--gold:#efc77e;--bg:#090b19;--edge:rgba(240,222,190,.14)}
@@ -44,7 +44,7 @@ header{border-bottom:1px solid var(--edge);background:#090b1954;backdrop-filter:
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div>
-<header><div class="wrap nav"><a class="brand" href="#inicio" aria-label="Hola, 2027, inicio"><span class="brand-mark" aria-hidden="true">✦</span><span>Hola, <strong>2027</strong></span></a><nav class="nav-links" aria-label="Navegación"><a href="#inicio">Cuenta regresiva</a><a href="#deseos">Tu deseo</a></nav><button class="small-button" id="topCelebrate" type="button">✦ Celebrar</button></div></header>
+<header><div class="wrap nav"><a class="brand" href="#inicio" aria-label="Hola, 2027, inicio"><span class="brand-mark" aria-hidden="true">✦</span><span>Hola, <strong>2027</strong></span></a><nav class="nav-links" aria-label="Navegación"><a href="#inicio">Cuenta regresiva</a><a href="#deseos">Para ti</a></nav><button class="small-button" id="topCelebrate" type="button">✦ Celebrar</button></div></header>
 <main>
 <section class="hero" id="inicio">
 <canvas id="decor" aria-hidden="true"></canvas>
@@ -52,7 +52,7 @@ header{border-bottom:1px solid var(--edge);background:#090b1954;backdrop-filter:
 <div class="kicker" id="kicker"><span class="dot"></span><span id="kickerText">La última noche de 2026</span></div>
 <h1 id="headline">Que venga lo bueno.</h1>
 <div class="year" aria-label="2027">2027</div>
-<p class="hero-copy" id="heroCopy">Brindemos por lo que fue, lo que aprendimos y todos los nuevos comienzos que nos esperan.</p>
+<p class="hero-copy" id="heroCopy">Antes de que termine el año, quería dejarte un pequeño detalle. Hay coincidencias que hacen los días un poquito más bonitos.</p>
 <div class="countdown" id="countdown" role="timer" aria-label="Cuenta regresiva para 2027">
 <div class="count"><span class="num" id="days">--</span><span class="unit">Días</span></div>
 <div class="count"><span class="num" id="hours">--</span><span class="unit">Horas</span></div>
@@ -60,21 +60,12 @@ header{border-bottom:1px solid var(--edge);background:#090b1954;backdrop-filter:
 <div class="count"><span class="num" id="seconds">--</span><span class="unit">Segundos</span></div>
 </div>
 <p class="timezone" id="timezone"><span>●</span> Medianoche del 1 de enero · Ecuador continental (UTC−5)</p>
-<div class="actions"><button type="button" class="primary" id="celebrate"><span class="star" aria-hidden="true">✦</span> Lanzar fuegos artificiales</button><a href="#deseos" class="secondary">Escribir un deseo <span aria-hidden="true">↓</span></a></div>
+<div class="actions"><button type="button" class="primary" id="celebrate"><span class="star" aria-hidden="true">✦</span> Lanzar fuegos artificiales</button><a href="#deseos" class="secondary">Un detalle para ti <span aria-hidden="true">↓</span></a></div>
 </div>
 </section>
-<section class="wish-section" id="deseos"><div class="wrap">
-<div class="wish-card">
-<div class="wish-intro"><span class="wish-symbol" aria-hidden="true">✦</span><h2>Un deseo para el nuevo año.</h2><p>Piensa en algo que quieras vivir, alcanzar o cambiar. Escríbelo para recordarte lo lejos que puedes llegar.</p></div>
-<form class="wish-form" id="wishForm"><label class="label" for="wish">Mi deseo para 2027 <span class="char-count" id="charCount">0 / 240</span></label>
-<textarea id="wish" maxlength="240" required placeholder="Este año quiero atreverme a…"></textarea>
-<div class="form-actions"><button class="primary" type="submit">Guardar deseo <span aria-hidden="true">✦</span></button><button class="secondary" type="button" id="shareWish">Compartir</button></div>
-<p class="form-help">Tu deseo se guarda únicamente en este navegador. Tú decides si lo compartes.</p>
-<div class="status" id="wishStatus" role="status"></div></form>
-</div>
-</div></section>
+<section class="wish-section" id="deseos"><div class="wrap"><div class="wish-card" style="display:block;text-align:center;max-width:760px;margin:auto;padding:clamp(28px,6vw,65px)"><span class="wish-symbol" aria-hidden="true">✦</span><p class="kicker">Un pequeño detalle para ti</p><h2 style="font:400 clamp(32px,5vw,48px) Georgia,serif;margin:20px 0;color:#f0cd8c">Qué bonito haber coincidido.</h2><div style="color:#d9d3df;line-height:1.9;max-width:510px;margin:auto;font-size:17px"><p>De todas las cosas bonitas que me dejó este año, coincidir contigo fue una de ellas.</p><p>Espero que el 2027 te regale muchos motivos para sonreír y que, entre tantas casualidades, volvamos a coincidir.</p><p style="color:#f0cd8c;font-family:Georgia,serif;font-size:23px">Feliz Año Nuevo, personita especial. ✨</p></div></div></div></section>
 </main>
-<footer class="footer"><div class="wrap footer-row"><span><span class="footer-mark">✦</span> Por un 2027 lleno de momentos inolvidables.</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+<footer class="footer"><div class="wrap footer-row"><span><span class="footer-mark">✦</span> Que nunca te falten motivos para sonreír.</span><a href="#inicio">Volver arriba ↑</a></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
 'use strict';
@@ -148,21 +139,6 @@ function celebrate(manual=true){
 $('celebrate').addEventListener('click',()=>celebrate());
 $('topCelebrate').addEventListener('click',()=>celebrate());
 reduce.addEventListener('change',()=>{if(reduce.matches){cancelAnimationFrame(frame);frame=0;particles=[];rockets=[];celebrationUntil=0;sc.clearRect(0,0,width,height)}});
-const storageKey='hola2027-wish';
-const wish=$('wish');
-function updateCount(){$('charCount').textContent=wish.value.length+' / 240'}
-try{wish.value=(localStorage.getItem(storageKey)||'').slice(0,240);if(wish.value)$('wishStatus').textContent='Tu deseo guardado está aquí.'}catch{}
-updateCount();
-wish.addEventListener('input',()=>{updateCount();$('wishStatus').textContent=''})
-$('wishForm').addEventListener('submit',e=>{e.preventDefault();const value=wish.value.trim();if(!value){wish.focus();$('wishStatus').textContent='Escribe un deseo primero.';return}
- try{localStorage.setItem(storageKey,value);$('wishStatus').textContent='¡Deseo guardado! ✦'}catch{$('wishStatus').textContent='No se pudo guardar en el navegador. Puedes copiarlo y conservarlo.'}
-});
-$('shareWish').addEventListener('click',async()=>{
- const value=wish.value.trim();if(!value){wish.focus();$('wishStatus').textContent='Escribe un deseo primero.';return}
- const message='✨ Mi deseo para 2027: '+value+'\n¡Feliz Año Nuevo!';
- if(navigator.share){try{await navigator.share({title:'Mi deseo para 2027',text:message});return}catch(error){if(error.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(message);$('wishStatus').textContent='¡Deseo copiado al portapapeles!'}catch{$('wishStatus').textContent='No se pudo compartir automáticamente. Selecciona y copia tu deseo.';wish.focus();wish.select()}
-});
 addEventListener('resize',resize);resize();tick();setInterval(tick,250);
 </script>
 </body>
