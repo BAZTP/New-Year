@@ -64,7 +64,7 @@ header{border-bottom:1px solid var(--edge);background:#090b1954;backdrop-filter:
 </div>
 </section>
 <section class="wish-section" id="deseos"><div class="wrap"><div class="wish-card" style="display:block;text-align:center;max-width:760px;margin:auto;padding:clamp(28px,6vw,65px)"><span class="wish-symbol" aria-hidden="true">✦</span><p class="kicker">Un pequeño detalle para ti</p><h2 style="font:400 clamp(32px,5vw,48px) Georgia,serif;margin:20px 0;color:#f0cd8c">Qué bonito haber coincidido.</h2><div style="color:#d9d3df;line-height:1.9;max-width:510px;margin:auto;font-size:17px"><p>De todas las cosas bonitas que me dejó este año, coincidir contigo fue una de ellas.</p><p>Espero que el 2027 te regale muchos motivos para sonreír y que, entre tantas casualidades, volvamos a coincidir.</p><p style="color:#f0cd8c;font-family:Georgia,serif;font-size:23px">Feliz Año Nuevo, personita especial. ✨</p></div></div></div></section>
-</main>
+<section class="wish-section" id="mensajes"><div class="wrap"><div class="wish-card"><div class="wish-intro"><span class="wish-symbol">✦</span><h2>Unas palabras para mí.</h2><p>Si hay algo que quieras decirme antes de comenzar el 2027, puedes dejarlo aquí. Solo la persona que administra esta página podrá leerlo.</p></div><form class="wish-form" id="messageForm"><label class="label" for="sender">Tu nombre (opcional)</label><input id="sender" maxlength="80" style="width:100%;padding:12px;background:#090b19;color:#fff;border:1px solid #65576b;border-radius:9px;margin-bottom:18px"><label class="label" for="message">Tu mensaje</label><textarea id="message" maxlength="2000" required placeholder="Hay algo que quería decirte..."></textarea><div class="form-actions"><button class="primary" type="submit">Enviar mensaje ♡</button></div><p class="status" id="messageStatus" role="status"></p></form></div></div></section></main>
 <footer class="footer"><div class="wrap footer-row"><span><span class="footer-mark">✦</span> Que nunca te falten motivos para sonreír.</span><a href="#inicio">Volver arriba ↑</a></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -140,6 +140,6 @@ $('celebrate').addEventListener('click',()=>celebrate());
 $('topCelebrate').addEventListener('click',()=>celebrate());
 reduce.addEventListener('change',()=>{if(reduce.matches){cancelAnimationFrame(frame);frame=0;particles=[];rockets=[];celebrationUntil=0;sc.clearRect(0,0,width,height)}});
 addEventListener('resize',resize);resize();tick();setInterval(tick,250);
-</script>
+document.getElementById('messageForm').addEventListener('submit',async e=>{e.preventDefault();const status=document.getElementById('messageStatus');const button=e.target.querySelector('button');button.disabled=true;status.textContent='Enviando…';try{const response=await fetch('/api/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('sender').value,message:document.getElementById('message').value})});if(!response.ok)throw Error();e.target.reset();status.textContent='Tu mensaje ha sido recibido. Gracias por escribir ♡';}catch{status.textContent='No se pudo enviar. Tu mensaje sigue aquí; inténtalo más tarde.'}finally{button.disabled=false}});</script>
 </body>
 </html>
